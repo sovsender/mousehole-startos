@@ -76,7 +76,7 @@ None. MouseHole needs to reach `t.myanonamouse.net`, through the gateway chosen 
 | ------------- | ---- | ---- | -------- | ------------------------------------------ |
 | Web Interface | `ui` | 5010 | HTTP     | Web UI and API (cookie, state, Update Now) |
 
-MouseHole checks every request's `Host` against `MOUSEHOLE_ALLOWED_HOSTS` (403 `host-not-allowed` otherwise) and every changing request's `Origin` against `MOUSEHOLE_ALLOWED_ORIGINS` (403 `origin-not-allowed`). Its same-origin default cannot work behind StartOS's TLS proxy, so `main.ts` lists the interface's own addresses (`addressInfo.format('url')`), read with `.const()`: adding or removing an address, such as a domain, restarts MouseHole with the new lists. No other service's address is listed.
+MouseHole checks every request's `Host` against `MOUSEHOLE_ALLOWED_HOSTS` (403 `host-not-allowed` otherwise) and every changing request's `Origin` against `MOUSEHOLE_ALLOWED_ORIGINS` (403 `origin-not-allowed`). Its same-origin default cannot work behind StartOS's TLS proxy, so `main.ts` lists the interface's own addresses that a browser can use (`addressInfo.nonLocal.format('url')`: no loopback, IPv6 link-local or bridge address; a link-local address's zone, such as `%3`, is not a valid URL and makes `format('url')` throw), read with `.const()`: adding or removing an address, such as a domain, restarts MouseHole with the new lists. No other service's address is listed.
 
 ## Installation and First-Run Flow
 

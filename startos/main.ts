@@ -25,14 +25,15 @@ export const main = sdk.setupMain(async ({ effects }) => {
   // MouseHole rejects any Host and, for changes, any Origin it does not know.
   // Behind StartOS's proxy its same-origin default cannot work (the browser is
   // on https, MouseHole sees http), so both lists are this interface's own
-  // addresses, re-read whenever they change, plus loopback for the health
-  // check. No other service's address is ever added.
+  // addresses a browser can use (.nonLocal: a link-local address's zone, such
+  // as %3, is not a valid URL), re-read whenever they change, plus loopback for
+  // the health check. No other service's address is ever added.
   const host = await sdk.host.getOwn(effects, uiHostId).const()
   const urls =
     Object.values(host?.bindings ?? {})
       .flatMap((b) => Object.values(b.interfaces))
       .find((i) => i.id === 'ui')
-      ?.addressInfo.format('url') ?? []
+      ?.addressInfo.nonLocal.format('url') ?? []
   const allowedHosts = [
     ...new Set([...loopbackHosts, ...urls.map((u) => u.host)]),
   ]
